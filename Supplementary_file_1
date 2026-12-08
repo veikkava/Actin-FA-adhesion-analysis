@@ -1,0 +1,358 @@
+CellProfiler Pipeline: http://www.cellprofiler.org
+Version:5
+DateRevision:428
+GitHash:
+ModuleCount:25
+HasImagePlaneDetails:False
+
+Images:[module_num:1|svn_version:'Unknown'|variable_revision_number:2|show_window:False|notes:['To begin creating your project, use the Images module to compile a list of files and/or folders that you want to analyze. You can also specify a set of rules to include only the desired files in your selected folders.']|batch_state:array([], dtype=uint8)|enabled:True|wants_pause:False]
+    :
+    Filter images?:Images only
+    Select the rule criteria:and (extension does isimage) (directory doesnot containregexp "[\\\\/]\\.")
+
+Metadata:[module_num:2|svn_version:'Unknown'|variable_revision_number:6|show_window:False|notes:['The Metadata module optionally allows you to extract information describing your images (i.e, metadata) which will be stored along with your measurements. This information can be contained in the file name and/or location, or in an external file.']|batch_state:array([], dtype=uint8)|enabled:True|wants_pause:False]
+    Extract metadata?:Yes
+    Metadata data type:Text
+    Metadata types:{}
+    Extraction method count:2
+    Metadata extraction method:Extract from file/folder names
+    Metadata source:Folder name
+    Regular expression to extract from file name:^(?P<Plate>.*)_(?P<Well>[A-P][0-9]{2})_s(?P<Site>[0-9])_w(?P<ChannelNumber>[0-9])
+    Regular expression to extract from folder name:.*[\\/](?P<Date>\d+)$
+    Extract metadata from:All images
+    Select the filtering criteria:and (file does contain "")
+    Metadata file location:Elsewhere...|
+    Match file and image metadata:[]
+    Use case insensitive matching?:No
+    Metadata file name:None
+    Does cached metadata exist?:No
+    Metadata extraction method:Extract from file/folder names
+    Metadata source:File name
+    Regular expression to extract from file name:.*_(?P<Number>\d+)\.tif$
+    Regular expression to extract from folder name:(?P<Date>[0-9]{4}_[0-9]{2}_[0-9]{2})$
+    Extract metadata from:All images
+    Select the filtering criteria:and (file does contain "")
+    Metadata file location:Elsewhere...|
+    Match file and image metadata:[]
+    Use case insensitive matching?:No
+    Metadata file name:None
+    Does cached metadata exist?:No
+
+NamesAndTypes:[module_num:3|svn_version:'Unknown'|variable_revision_number:8|show_window:False|notes:['The NamesAndTypes module allows you to assign a meaningful name to each image by which other modules will refer to it.']|batch_state:array([], dtype=uint8)|enabled:True|wants_pause:False]
+    Assign a name to:All images
+    Select the image type:Grayscale image
+    Name to assign these images:image
+    Match metadata:[]
+    Image set matching method:Order
+    Set intensity range from:Image metadata
+    Assignments count:1
+    Single images count:0
+    Maximum intensity:255.0
+    Process as 3D?:No
+    Relative pixel spacing in X:1.0
+    Relative pixel spacing in Y:1.0
+    Relative pixel spacing in Z:1.0
+    Select the rule criteria:and (file does contain "")
+    Name to assign these images:DNA
+    Name to assign these objects:Cell
+    Select the image type:Grayscale image
+    Set intensity range from:Image metadata
+    Maximum intensity:255.0
+
+Groups:[module_num:4|svn_version:'Unknown'|variable_revision_number:2|show_window:False|notes:['The Groups module optionally allows you to split your list of images into image subsets (groups) which will be processed independently of each other. Examples of groupings include screening batches, microtiter plates, time-lapse movies, etc.']|batch_state:array([], dtype=uint8)|enabled:True|wants_pause:False]
+    Do you want to group your images?:No
+    grouping metadata count:1
+    Metadata category:None
+
+RescaleIntensity:[module_num:5|svn_version:'Unknown'|variable_revision_number:3|show_window:True|notes:[]|batch_state:array([], dtype=uint8)|enabled:True|wants_pause:False]
+    Select the input image:image
+    Name the output image:RescaleIntensity
+    Rescaling method:Stretch each image to use the full intensity range
+    Method to calculate the minimum intensity:Custom
+    Method to calculate the maximum intensity:Custom
+    Lower intensity limit for the input image:0.0
+    Upper intensity limit for the input image:1.0
+    Intensity range for the input image:0.0,1.0
+    Intensity range for the output image:0.0,1.0
+    Select image to match in maximum intensity:None
+    Divisor value:1.0
+    Divisor measurement:None
+
+IdentifyPrimaryObjects:[module_num:6|svn_version:'Unknown'|variable_revision_number:15|show_window:True|notes:[]|batch_state:array([], dtype=uint8)|enabled:True|wants_pause:False]
+    Select the input image:RescaleIntensity
+    Name the primary objects to be identified:IdentifyPrimaryObjects
+    Typical diameter of objects, in pixel units (Min,Max):130,10000
+    Discard objects outside the diameter range?:Yes
+    Discard objects touching the border of the image?:No
+    Method to distinguish clumped objects:None
+    Method to draw dividing lines between clumped objects:Intensity
+    Size of smoothing filter:10
+    Suppress local maxima that are closer than this minimum allowed distance:2.0
+    Speed up by using lower-resolution image to find local maxima?:Yes
+    Fill holes in identified objects?:After both thresholding and declumping
+    Automatically calculate size of smoothing filter for declumping?:Yes
+    Automatically calculate minimum allowed distance between local maxima?:Yes
+    Handling of objects if excessive number of objects identified:Continue
+    Maximum number of objects:500
+    Use advanced settings?:Yes
+    Threshold setting version:12
+    Threshold strategy:Global
+    Thresholding method:Otsu
+    Threshold smoothing scale:1.3488
+    Threshold correction factor:0.3
+    Lower and upper bounds on threshold:0.001,1.0
+    Manual threshold:0.0
+    Select the measurement to threshold with:None
+    Two-class or three-class thresholding?:Two classes
+    Log transform before thresholding?:No
+    Assign pixels in the middle intensity class to the foreground or the background?:Foreground
+    Size of adaptive window:50
+    Lower outlier fraction:0.05
+    Upper outlier fraction:0.05
+    Averaging method:Mean
+    Variance method:Standard deviation
+    # of deviations:2.0
+    Thresholding method:Minimum Cross-Entropy
+
+MaskImage:[module_num:7|svn_version:'Unknown'|variable_revision_number:3|show_window:True|notes:[]|batch_state:array([], dtype=uint8)|enabled:True|wants_pause:False]
+    Select the input image:image
+    Name the output image:empty
+    Use objects or an image as a mask?:Objects
+    Select object for mask:IdentifyPrimaryObjects
+    Select image for mask:None
+    Invert the mask?:Yes
+
+MeasureImageIntensity:[module_num:8|svn_version:'Unknown'|variable_revision_number:4|show_window:False|notes:[]|batch_state:array([], dtype=uint8)|enabled:True|wants_pause:False]
+    Select images to measure:empty
+    Measure the intensity only from areas enclosed by objects?:No
+    Select input object sets:
+    Calculate custom percentiles:No
+    Specify percentiles to measure:10,90
+
+MeasureObjectSizeShape:[module_num:9|svn_version:'Unknown'|variable_revision_number:3|show_window:False|notes:[]|batch_state:array([], dtype=uint8)|enabled:True|wants_pause:False]
+    Select object sets to measure:IdentifyPrimaryObjects
+    Calculate the Zernike features?:No
+    Calculate the advanced features?:No
+
+FilterObjects:[module_num:10|svn_version:'Unknown'|variable_revision_number:10|show_window:True|notes:[]|batch_state:array([], dtype=uint8)|enabled:True|wants_pause:False]
+    Select the objects to filter:IdentifyPrimaryObjects
+    Name the output objects:FilterObjects
+    Select the filtering mode:Measurements
+    Select the filtering method:Maximal
+    Select the objects that contain the filtered objects:IdentifyPrimaryObjects
+    Select the location of the rules or classifier file:Elsewhere...|
+    Rules or classifier file name:rules.txt
+    Class number:1
+    Measurement count:1
+    Additional object count:0
+    Assign overlapping child to:Both parents
+    Keep removed objects as a separate set?:No
+    Name the objects removed by the filter:RemovedObjects
+    Select the measurement to filter by:AreaShape_Center_X
+    Filter using a minimum measurement value?:Yes
+    Minimum value:0.0
+    Filter using a maximum measurement value?:Yes
+    Maximum value:1.0
+    Allow fuzzy feature matching?:No
+
+ExpandOrShrinkObjects:[module_num:11|svn_version:'Unknown'|variable_revision_number:2|show_window:False|notes:[]|batch_state:array([], dtype=uint8)|enabled:True|wants_pause:False]
+    Select the input objects:FilterObjects
+    Name the output objects:Shrunkencell
+    Select the operation:Shrink objects by a specified number of pixels
+    Number of pixels by which to expand or shrink:7
+    Fill holes in objects so that all objects shrink to a single point?:No
+    Expand or shrink measurement:None
+
+MaskObjects:[module_num:12|svn_version:'Unknown'|variable_revision_number:3|show_window:False|notes:[]|batch_state:array([], dtype=uint8)|enabled:True|wants_pause:False]
+    Select objects to be masked:IdentifyPrimaryObjects
+    Name the masked objects:Maskedcell
+    Mask using a region defined by other objects or by binary image?:Objects
+    Select the masking object:Shrunkencell
+    Select the masking image:None
+    Handling of objects that are partially masked:Keep overlapping region
+    Fraction of object that must overlap:0.5
+    Numbering of resulting objects:Retain
+    Invert the mask?:Yes
+
+EnhanceOrSuppressFeatures:[module_num:13|svn_version:'Unknown'|variable_revision_number:7|show_window:True|notes:[]|batch_state:array([], dtype=uint8)|enabled:True|wants_pause:False]
+    Select the input image:RescaleIntensity
+    Name the output image:EnhanceOrSuppressFeatures
+    Select the operation:Enhance
+    Feature size:2
+    Feature type:Neurites
+    Range of hole sizes:1,10
+    Smoothing scale:1.5
+    Shear angle:0.0
+    Decay:0.95
+    Enhancement method:Tubeness
+    Speed and accuracy:Fast
+    Rescale result image:Yes
+
+IdentifyPrimaryObjects:[module_num:14|svn_version:'Unknown'|variable_revision_number:15|show_window:True|notes:[]|batch_state:array([], dtype=uint8)|enabled:True|wants_pause:False]
+    Select the input image:EnhanceOrSuppressFeatures
+    Name the primary objects to be identified:stressfibre
+    Typical diameter of objects, in pixel units (Min,Max):10,900
+    Discard objects outside the diameter range?:No
+    Discard objects touching the border of the image?:Yes
+    Method to distinguish clumped objects:Intensity
+    Method to draw dividing lines between clumped objects:Intensity
+    Size of smoothing filter:10
+    Suppress local maxima that are closer than this minimum allowed distance:7.0
+    Speed up by using lower-resolution image to find local maxima?:No
+    Fill holes in identified objects?:After both thresholding and declumping
+    Automatically calculate size of smoothing filter for declumping?:Yes
+    Automatically calculate minimum allowed distance between local maxima?:Yes
+    Handling of objects if excessive number of objects identified:Continue
+    Maximum number of objects:500
+    Use advanced settings?:Yes
+    Threshold setting version:12
+    Threshold strategy:Global
+    Thresholding method:Otsu
+    Threshold smoothing scale:0
+    Threshold correction factor:0.60
+    Lower and upper bounds on threshold:0.0,1.0
+    Manual threshold:0.0
+    Select the measurement to threshold with:None
+    Two-class or three-class thresholding?:Two classes
+    Log transform before thresholding?:No
+    Assign pixels in the middle intensity class to the foreground or the background?:Foreground
+    Size of adaptive window:50
+    Lower outlier fraction:0.05
+    Upper outlier fraction:0.05
+    Averaging method:Mean
+    Variance method:Standard deviation
+    # of deviations:2.0
+    Thresholding method:Otsu
+
+SplitOrMergeObjects:[module_num:15|svn_version:'Unknown'|variable_revision_number:6|show_window:True|notes:[]|batch_state:array([], dtype=uint8)|enabled:True|wants_pause:False]
+    Select the input objects:stressfibre
+    Name the new objects:actin_filament
+    Operation:Merge
+    Maximum distance within which to merge objects:0.1
+    Merge using a grayscale image?:No
+    Select the grayscale image to guide merging:None
+    Minimum intensity fraction:0.9
+    Method to find object intensity:Closest point
+    Merging method:Distance
+    Select the parent object:None
+    Output object type:Disconnected
+
+MaskObjects:[module_num:16|svn_version:'Unknown'|variable_revision_number:3|show_window:True|notes:[]|batch_state:array([], dtype=uint8)|enabled:True|wants_pause:False]
+    Select objects to be masked:actin_filament
+    Name the masked objects:maskedstressfibre
+    Mask using a region defined by other objects or by binary image?:Objects
+    Select the masking object:IdentifyPrimaryObjects
+    Select the masking image:None
+    Handling of objects that are partially masked:Keep
+    Fraction of object that must overlap:0.5
+    Numbering of resulting objects:Renumber
+    Invert the mask?:No
+
+FilterObjects:[module_num:17|svn_version:'Unknown'|variable_revision_number:10|show_window:True|notes:[]|batch_state:array([], dtype=uint8)|enabled:True|wants_pause:False]
+    Select the objects to filter:maskedstressfibre
+    Name the output objects:stressfibre_filtered
+    Select the filtering mode:Image or mask border
+    Select the filtering method:Limits
+    Select the objects that contain the filtered objects:None
+    Select the location of the rules or classifier file:Elsewhere...|
+    Rules or classifier file name:rules.txt
+    Class number:1
+    Measurement count:1
+    Additional object count:0
+    Assign overlapping child to:Both parents
+    Keep removed objects as a separate set?:No
+    Name the objects removed by the filter:RemovedObjects
+    Select the measurement to filter by:AreaShape_Area
+    Filter using a minimum measurement value?:Yes
+    Minimum value:0.0
+    Filter using a maximum measurement value?:Yes
+    Maximum value:1.0
+    Allow fuzzy feature matching?:No
+
+MeasureObjectSizeShape:[module_num:18|svn_version:'Unknown'|variable_revision_number:3|show_window:False|notes:[]|batch_state:array([], dtype=uint8)|enabled:True|wants_pause:False]
+    Select object sets to measure:FilterObjects, maskedstressfibre
+    Calculate the Zernike features?:No
+    Calculate the advanced features?:No
+
+FilterObjects:[module_num:19|svn_version:'Unknown'|variable_revision_number:10|show_window:True|notes:['only long fibers are kept to exclude noise ']|batch_state:array([], dtype=uint8)|enabled:True|wants_pause:False]
+    Select the objects to filter:maskedstressfibre
+    Name the output objects:filtered_filament
+    Select the filtering mode:Measurements
+    Select the filtering method:Limits
+    Select the objects that contain the filtered objects:None
+    Select the location of the rules or classifier file:Elsewhere...|
+    Rules or classifier file name:rules.txt
+    Class number:1
+    Measurement count:1
+    Additional object count:0
+    Assign overlapping child to:Both parents
+    Keep removed objects as a separate set?:No
+    Name the objects removed by the filter:RemovedObjects
+    Select the measurement to filter by:AreaShape_MajorAxisLength
+    Filter using a minimum measurement value?:Yes
+    Minimum value:10
+    Filter using a maximum measurement value?:Yes
+    Maximum value:1000
+    Allow fuzzy feature matching?:No
+
+MaskObjects:[module_num:20|svn_version:'Unknown'|variable_revision_number:3|show_window:True|notes:[]|batch_state:array([], dtype=uint8)|enabled:True|wants_pause:True]
+    Select objects to be masked:filtered_filament
+    Name the masked objects:LamellarActin
+    Mask using a region defined by other objects or by binary image?:Objects
+    Select the masking object:Maskedcell
+    Select the masking image:None
+    Handling of objects that are partially masked:Keep overlapping region
+    Fraction of object that must overlap:0.5
+    Numbering of resulting objects:Renumber
+    Invert the mask?:No
+
+MaskObjects:[module_num:21|svn_version:'Unknown'|variable_revision_number:3|show_window:True|notes:[]|batch_state:array([], dtype=uint8)|enabled:True|wants_pause:False]
+    Select objects to be masked:actin_filament
+    Name the masked objects:CytosolicActin
+    Mask using a region defined by other objects or by binary image?:Objects
+    Select the masking object:Maskedcell
+    Select the masking image:None
+    Handling of objects that are partially masked:Keep overlapping region
+    Fraction of object that must overlap:0.5
+    Numbering of resulting objects:Renumber
+    Invert the mask?:Yes
+
+MeasureImageIntensity:[module_num:22|svn_version:'Unknown'|variable_revision_number:4|show_window:True|notes:[]|batch_state:array([], dtype=uint8)|enabled:True|wants_pause:True]
+    Select images to measure:RescaleIntensity, image
+    Measure the intensity only from areas enclosed by objects?:Yes
+    Select input object sets:CytosolicActin, FilterObjects, LamellarActin, actin_filament, filtered_filament
+    Calculate custom percentiles:No
+    Specify percentiles to measure:10,90
+
+MeasureObjectIntensity:[module_num:23|svn_version:'Unknown'|variable_revision_number:4|show_window:True|notes:[]|batch_state:array([], dtype=uint8)|enabled:True|wants_pause:False]
+    Select images to measure:RescaleIntensity, image
+    Select objects to measure:CytosolicActin, FilterObjects, LamellarActin, actin_filament, filtered_filament
+
+MeasureObjectSizeShape:[module_num:24|svn_version:'Unknown'|variable_revision_number:3|show_window:True|notes:[]|batch_state:array([], dtype=uint8)|enabled:True|wants_pause:True]
+    Select object sets to measure:CytosolicActin, FilterObjects, LamellarActin, actin_filament, filtered_filament
+    Calculate the Zernike features?:No
+    Calculate the advanced features?:No
+
+ExportToSpreadsheet:[module_num:25|svn_version:'Unknown'|variable_revision_number:13|show_window:True|notes:[]|batch_state:array([], dtype=uint8)|enabled:True|wants_pause:False]
+    Select the column delimiter:Comma (",")
+    Add image metadata columns to your object data file?:Yes
+    Add image file and folder names to your object data file?:No
+    Select the measurements to export:Yes
+    Calculate the per-image mean values for object measurements?:Yes
+    Calculate the per-image median values for object measurements?:Yes
+    Calculate the per-image standard deviation values for object measurements?:No
+    Output file location:Default Input Folder sub-folder|Desktop\\Veikka\\pirta_aktiini
+    Create a GenePattern GCT file?:No
+    Select source of sample row name:Metadata
+    Select the image to use as the identifier:None
+    Select the metadata to use as the identifier:None
+    Export all measurement types?:Yes
+    Press button to select measurements:CytosolicActin|Intensity_IntegratedIntensity_image,CytosolicActin|Intensity_IntegratedIntensity_RescaleIntensity,CytosolicActin|Intensity_MeanIntensityEdge_RescaleIntensity,CytosolicActin|Intensity_MeanIntensityEdge_image,CytosolicActin|Intensity_MinIntensityEdge_image,CytosolicActin|Intensity_MinIntensityEdge_RescaleIntensity,CytosolicActin|Intensity_MaxIntensityEdge_image,CytosolicActin|Intensity_MaxIntensityEdge_RescaleIntensity,CytosolicActin|Intensity_MinIntensity_RescaleIntensity,CytosolicActin|Intensity_MinIntensity_image,CytosolicActin|Intensity_StdIntensityEdge_image,CytosolicActin|Intensity_StdIntensityEdge_RescaleIntensity,CytosolicActin|Intensity_LowerQuartileIntensity_image,CytosolicActin|Intensity_LowerQuartileIntensity_RescaleIntensity,CytosolicActin|Intensity_MassDisplacement_image,CytosolicActin|Intensity_MassDisplacement_RescaleIntensity,CytosolicActin|Intensity_MADIntensity_image,CytosolicActin|Intensity_MADIntensity_RescaleIntensity,CytosolicActin|Intensity_UpperQuartileIntensity_image,CytosolicActin|Intensity_UpperQuartileIntensity_RescaleIntensity,CytosolicActin|Intensity_IntegratedIntensityEdge_image,CytosolicActin|Intensity_IntegratedIntensityEdge_RescaleIntensity,CytosolicActin|Intensity_MedianIntensity_image,CytosolicActin|Intensity_MedianIntensity_RescaleIntensity,CytosolicActin|Intensity_MaxIntensity_image,CytosolicActin|Intensity_MaxIntensity_RescaleIntensity,CytosolicActin|Intensity_StdIntensity_RescaleIntensity,CytosolicActin|Intensity_StdIntensity_image,CytosolicActin|Intensity_MeanIntensity_image,CytosolicActin|Intensity_MeanIntensity_RescaleIntensity,CytosolicActin|Location_MaxIntensity_Y_RescaleIntensity,CytosolicActin|Location_MaxIntensity_Y_image,CytosolicActin|Location_MaxIntensity_X_RescaleIntensity,CytosolicActin|Location_MaxIntensity_X_image,CytosolicActin|Location_MaxIntensity_Z_RescaleIntensity,CytosolicActin|Location_MaxIntensity_Z_image,CytosolicActin|Location_CenterMassIntensity_X_image,CytosolicActin|Location_CenterMassIntensity_X_RescaleIntensity,CytosolicActin|Location_CenterMassIntensity_Z_image,CytosolicActin|Location_CenterMassIntensity_Z_RescaleIntensity,CytosolicActin|Location_CenterMassIntensity_Y_image,CytosolicActin|Location_CenterMassIntensity_Y_RescaleIntensity,CytosolicActin|Location_Center_Y,CytosolicActin|Location_Center_X,CytosolicActin|AreaShape_Area,CytosolicActin|AreaShape_ConvexArea,CytosolicActin|AreaShape_MedianRadius,CytosolicActin|AreaShape_Compactness,CytosolicActin|AreaShape_BoundingBoxMinimum_Y,CytosolicActin|AreaShape_BoundingBoxMinimum_X,CytosolicActin|AreaShape_BoundingBoxMaximum_X,CytosolicActin|AreaShape_BoundingBoxMaximum_Y,CytosolicActin|AreaShape_Eccentricity,CytosolicActin|AreaShape_MinorAxisLength,CytosolicActin|AreaShape_Extent,CytosolicActin|AreaShape_MaxFeretDiameter,CytosolicActin|AreaShape_EquivalentDiameter,CytosolicActin|AreaShape_Center_X,CytosolicActin|AreaShape_Center_Y,CytosolicActin|AreaShape_Perimeter,CytosolicActin|AreaShape_FormFactor,CytosolicActin|AreaShape_EulerNumber,CytosolicActin|AreaShape_MajorAxisLength,CytosolicActin|AreaShape_Solidity,CytosolicActin|AreaShape_BoundingBoxArea,CytosolicActin|AreaShape_MeanRadius,CytosolicActin|AreaShape_Orientation,CytosolicActin|AreaShape_MinFeretDiameter,CytosolicActin|AreaShape_MaximumRadius,CytosolicActin|Number_Object_Number,actin_filament|Intensity_IntegratedIntensityEdge_image,actin_filament|Intensity_IntegratedIntensityEdge_RescaleIntensity,actin_filament|Intensity_MeanIntensityEdge_RescaleIntensity,actin_filament|Intensity_MeanIntensityEdge_image,actin_filament|Intensity_IntegratedIntensity_image,actin_filament|Intensity_IntegratedIntensity_RescaleIntensity,actin_filament|Intensity_MinIntensity_RescaleIntensity,actin_filament|Intensity_MinIntensity_image,actin_filament|Intensity_MedianIntensity_RescaleIntensity,actin_filament|Intensity_MedianIntensity_image,actin_filament|Intensity_StdIntensity_RescaleIntensity,actin_filament|Intensity_StdIntensity_image,actin_filament|Intensity_LowerQuartileIntensity_image,actin_filament|Intensity_LowerQuartileIntensity_RescaleIntensity,actin_filament|Intensity_StdIntensityEdge_image,actin_filament|Intensity_StdIntensityEdge_RescaleIntensity,actin_filament|Intensity_UpperQuartileIntensity_RescaleIntensity,actin_filament|Intensity_UpperQuartileIntensity_image,actin_filament|Intensity_MaxIntensity_RescaleIntensity,actin_filament|Intensity_MaxIntensity_image,actin_filament|Intensity_MADIntensity_RescaleIntensity,actin_filament|Intensity_MADIntensity_image,actin_filament|Intensity_MassDisplacement_image,actin_filament|Intensity_MassDisplacement_RescaleIntensity,actin_filament|Intensity_MinIntensityEdge_image,actin_filament|Intensity_MinIntensityEdge_RescaleIntensity,actin_filament|Intensity_MeanIntensity_RescaleIntensity,actin_filament|Intensity_MeanIntensity_image,actin_filament|Intensity_MaxIntensityEdge_image,actin_filament|Intensity_MaxIntensityEdge_RescaleIntensity,actin_filament|AreaShape_Area,actin_filament|AreaShape_Center_X,actin_filament|AreaShape_Center_Y,actin_filament|AreaShape_Compactness,actin_filament|AreaShape_BoundingBoxMinimum_X,actin_filament|AreaShape_BoundingBoxMinimum_Y,actin_filament|AreaShape_EulerNumber,actin_filament|AreaShape_MinorAxisLength,actin_filament|AreaShape_Eccentricity,actin_filament|AreaShape_Solidity,actin_filament|AreaShape_Perimeter,actin_filament|AreaShape_FormFactor,actin_filament|AreaShape_MedianRadius,actin_filament|AreaShape_BoundingBoxMaximum_X,actin_filament|AreaShape_BoundingBoxMaximum_Y,actin_filament|AreaShape_MajorAxisLength,actin_filament|AreaShape_BoundingBoxArea,actin_filament|AreaShape_ConvexArea,actin_filament|AreaShape_MaxFeretDiameter,actin_filament|AreaShape_Orientation,actin_filament|AreaShape_MaximumRadius,actin_filament|AreaShape_Extent,actin_filament|AreaShape_MeanRadius,actin_filament|AreaShape_EquivalentDiameter,actin_filament|AreaShape_MinFeretDiameter,actin_filament|Number_Object_Number,Image|Intensity_MADIntensity_RescaleIntensity_CytosolicActin,Image|Intensity_MADIntensity_RescaleIntensity_LamellarActin,Image|Intensity_MADIntensity_RescaleIntensity_FilterObjects,Image|Intensity_MADIntensity_RescaleIntensity_filtered_filament,Image|Intensity_MADIntensity_empty,Image|Intensity_MADIntensity_image_CytosolicActin,Image|Intensity_MADIntensity_image_filtered_filament,Image|Intensity_MADIntensity_image_FilterObjects,Image|Intensity_MADIntensity_image_LamellarActin,Image|Intensity_MinIntensity_RescaleIntensity_FilterObjects,Image|Intensity_MinIntensity_RescaleIntensity_filtered_filament,Image|Intensity_MinIntensity_image_FilterObjects,Image|Intensity_MinIntensity_image_CytosolicActin,Image|Intensity_MinIntensity_image_filtered_filament,Image|Intensity_MinIntensity_image_LamellarActin,Image|Intensity_MinIntensity_empty,Image|Intensity_StdIntensity_image_FilterObjects,Image|Intensity_StdIntensity_image_LamellarActin,Image|Intensity_StdIntensity_image_CytosolicActin,Image|Intensity_StdIntensity_image_filtered_filament,Image|Intensity_StdIntensity_RescaleIntensity_CytosolicActin,Image|Intensity_StdIntensity_RescaleIntensity_FilterObjects,Image|Intensity_StdIntensity_RescaleIntensity_LamellarActin,Image|Intensity_StdIntensity_RescaleIntensity_filtered_filament,Image|Intensity_StdIntensity_empty,Image|Intensity_TotalArea_RescaleIntensity_CytosolicActin,Image|Intensity_TotalArea_RescaleIntensity_FilterObjects,Image|Intensity_TotalArea_RescaleIntensity_LamellarActin,Image|Intensity_TotalArea_RescaleIntensity_filtered_filament,Image|Intensity_TotalArea_image_CytosolicActin,Image|Intensity_TotalArea_image_FilterObjects,Image|Intensity_TotalArea_image_LamellarActin,Image|Intensity_TotalArea_image_filtered_filament,Image|Intensity_TotalArea_empty,Image|Intensity_MeanIntensity_image_filtered_filament,Image|Intensity_MeanIntensity_image_LamellarActin,Image|Intensity_MeanIntensity_image_FilterObjects,Image|Intensity_MeanIntensity_image_CytosolicActin,Image|Intensity_MeanIntensity_RescaleIntensity_FilterObjects,Image|Intensity_MeanIntensity_RescaleIntensity_LamellarActin,Image|Intensity_MeanIntensity_RescaleIntensity_filtered_filament,Image|Intensity_MeanIntensity_RescaleIntensity_CytosolicActin,Image|Intensity_MeanIntensity_empty,Image|Intensity_MedianIntensity_RescaleIntensity_filtered_filament,Image|Intensity_MedianIntensity_RescaleIntensity_FilterObjects,Image|Intensity_MedianIntensity_RescaleIntensity_CytosolicActin,Image|Intensity_MedianIntensity_RescaleIntensity_LamellarActin,Image|Intensity_MedianIntensity_image_FilterObjects,Image|Intensity_MedianIntensity_image_filtered_filament,Image|Intensity_MedianIntensity_empty,Image|Intensity_UpperQuartileIntensity_RescaleIntensity_LamellarActin,Image|Intensity_UpperQuartileIntensity_RescaleIntensity_FilterObjects,Image|Intensity_UpperQuartileIntensity_RescaleIntensity_CytosolicActin,Image|Intensity_UpperQuartileIntensity_RescaleIntensity_filtered_filament,Image|Intensity_UpperQuartileIntensity_image_FilterObjects,Image|Intensity_UpperQuartileIntensity_image_LamellarActin,Image|Intensity_UpperQuartileIntensity_image_CytosolicActin,Image|Intensity_UpperQuartileIntensity_image_filtered_filament,Image|Intensity_UpperQuartileIntensity_empty,Image|Intensity_LowerQuartileIntensity_RescaleIntensity_LamellarActin,Image|Intensity_LowerQuartileIntensity_RescaleIntensity_FilterObjects,Image|Intensity_LowerQuartileIntensity_RescaleIntensity_filtered_filament,Image|Intensity_LowerQuartileIntensity_RescaleIntensity_CytosolicActin,Image|Intensity_LowerQuartileIntensity_image_CytosolicActin,Image|Intensity_LowerQuartileIntensity_image_filtered_filament,Image|Intensity_LowerQuartileIntensity_image_FilterObjects,Image|Intensity_LowerQuartileIntensity_image_LamellarActin,Image|Intensity_LowerQuartileIntensity_empty,Image|Intensity_TotalIntensity_image_CytosolicActin,Image|Intensity_TotalIntensity_image_FilterObjects,Image|Intensity_TotalIntensity_image_LamellarActin,Image|Intensity_TotalIntensity_image_filtered_filament,Image|Intensity_TotalIntensity_empty,Image|Intensity_TotalIntensity_RescaleIntensity_LamellarActin,Image|Intensity_TotalIntensity_RescaleIntensity_filtered_filament,Image|Intensity_TotalIntensity_RescaleIntensity_FilterObjects,Image|Intensity_TotalIntensity_RescaleIntensity_CytosolicActin,Image|Intensity_MaxIntensity_RescaleIntensity_LamellarActin,Image|Intensity_MaxIntensity_RescaleIntensity_filtered_filament,Image|Intensity_MaxIntensity_RescaleIntensity_CytosolicActin,Image|Intensity_MaxIntensity_RescaleIntensity_FilterObjects,Image|Intensity_MaxIntensity_image_LamellarActin,Image|Intensity_MaxIntensity_image_FilterObjects,Image|Intensity_MaxIntensity_image_CytosolicActin,Image|Intensity_MaxIntensity_image_filtered_filament,Image|Intensity_MaxIntensity_empty,Image|Intensity_PercentMaximal_RescaleIntensity_FilterObjects,Image|Intensity_PercentMaximal_RescaleIntensity_filtered_filament,Image|Intensity_PercentMaximal_image_LamellarActin,Image|Intensity_PercentMaximal_image_filtered_filament,Image|Intensity_PercentMaximal_image_FilterObjects,Image|Intensity_PercentMaximal_image_CytosolicActin,Image|Intensity_PercentMaximal_empty,Image|Count_Maskedcell,Image|Count_FilterObjects,Image|Count_LamellarActin,Image|Count_filtered_filament,Image|Count_stressfibre,Image|Count_stressfibre_filtered,Image|Count_Shrunkencell,Image|Count_actin_filament,Image|Count_CytosolicActin,Image|Count_maskedstressfibre,Image|Count_IdentifyPrimaryObjects,Image|Metadata_Number,Image|Metadata_Series,Image|Metadata_FileLocation,Image|Metadata_Frame,Image|Metadata_Date,Image|Threshold_OrigThreshold_stressfibre,Image|Threshold_OrigThreshold_IdentifyPrimaryObjects,Image|Threshold_SumOfEntropies_stressfibre,Image|Threshold_SumOfEntropies_IdentifyPrimaryObjects,Image|Threshold_WeightedVariance_stressfibre,Image|Threshold_WeightedVariance_IdentifyPrimaryObjects,Image|Threshold_FinalThreshold_IdentifyPrimaryObjects,Image|Threshold_FinalThreshold_stressfibre,LamellarActin|Intensity_MeanIntensity_RescaleIntensity,LamellarActin|Intensity_MeanIntensity_image,LamellarActin|Intensity_IntegratedIntensityEdge_RescaleIntensity,LamellarActin|Intensity_IntegratedIntensityEdge_image,LamellarActin|Intensity_MADIntensity_image,LamellarActin|Intensity_MADIntensity_RescaleIntensity,LamellarActin|Intensity_StdIntensityEdge_RescaleIntensity,LamellarActin|Intensity_StdIntensityEdge_image,LamellarActin|Intensity_MaxIntensityEdge_image,LamellarActin|Intensity_MaxIntensityEdge_RescaleIntensity,LamellarActin|Intensity_MinIntensity_image,LamellarActin|Intensity_MinIntensity_RescaleIntensity,LamellarActin|Intensity_MeanIntensityEdge_RescaleIntensity,LamellarActin|Intensity_MeanIntensityEdge_image,LamellarActin|Intensity_LowerQuartileIntensity_RescaleIntensity,LamellarActin|Intensity_LowerQuartileIntensity_image,LamellarActin|Intensity_MinIntensityEdge_RescaleIntensity,LamellarActin|Intensity_MinIntensityEdge_image,LamellarActin|Intensity_MassDisplacement_image,LamellarActin|Intensity_MassDisplacement_RescaleIntensity,LamellarActin|Intensity_MedianIntensity_RescaleIntensity,LamellarActin|Intensity_MedianIntensity_image,LamellarActin|Intensity_StdIntensity_RescaleIntensity,LamellarActin|Intensity_StdIntensity_image,LamellarActin|Intensity_IntegratedIntensity_image,LamellarActin|Intensity_IntegratedIntensity_RescaleIntensity,LamellarActin|Intensity_UpperQuartileIntensity_RescaleIntensity,LamellarActin|Intensity_UpperQuartileIntensity_image,LamellarActin|Intensity_MaxIntensity_RescaleIntensity,LamellarActin|Intensity_MaxIntensity_image,LamellarActin|AreaShape_FormFactor,LamellarActin|AreaShape_BoundingBoxMinimum_X,LamellarActin|AreaShape_BoundingBoxMinimum_Y,LamellarActin|AreaShape_Perimeter,LamellarActin|AreaShape_EulerNumber,LamellarActin|AreaShape_Orientation,LamellarActin|AreaShape_ConvexArea,LamellarActin|AreaShape_BoundingBoxMaximum_X,LamellarActin|AreaShape_BoundingBoxMaximum_Y,LamellarActin|AreaShape_Center_Y,LamellarActin|AreaShape_Center_X,LamellarActin|AreaShape_MinFeretDiameter,LamellarActin|AreaShape_MinorAxisLength,LamellarActin|AreaShape_MeanRadius,LamellarActin|AreaShape_Solidity,LamellarActin|AreaShape_EquivalentDiameter,LamellarActin|AreaShape_Extent,LamellarActin|AreaShape_MajorAxisLength,LamellarActin|AreaShape_BoundingBoxArea,LamellarActin|AreaShape_MaxFeretDiameter,LamellarActin|AreaShape_MaximumRadius,LamellarActin|AreaShape_Area,LamellarActin|AreaShape_Eccentricity,LamellarActin|AreaShape_Compactness,LamellarActin|AreaShape_MedianRadius,LamellarActin|Number_Object_Number,FilterObjects|Intensity_MaxIntensity_image,FilterObjects|Intensity_MaxIntensity_RescaleIntensity,FilterObjects|Intensity_StdIntensityEdge_RescaleIntensity,FilterObjects|Intensity_StdIntensityEdge_image,FilterObjects|Intensity_IntegratedIntensity_image,FilterObjects|Intensity_IntegratedIntensity_RescaleIntensity,FilterObjects|Intensity_MaxIntensityEdge_RescaleIntensity,FilterObjects|Intensity_MaxIntensityEdge_image,FilterObjects|Intensity_MeanIntensity_RescaleIntensity,FilterObjects|Intensity_MeanIntensity_image,FilterObjects|Intensity_MADIntensity_RescaleIntensity,FilterObjects|Intensity_MADIntensity_image,FilterObjects|Intensity_UpperQuartileIntensity_image,FilterObjects|Intensity_UpperQuartileIntensity_RescaleIntensity,FilterObjects|Intensity_LowerQuartileIntensity_RescaleIntensity,FilterObjects|Intensity_LowerQuartileIntensity_image,FilterObjects|Intensity_MassDisplacement_image,FilterObjects|Intensity_MassDisplacement_RescaleIntensity,FilterObjects|Intensity_MinIntensityEdge_image,FilterObjects|Intensity_MinIntensityEdge_RescaleIntensity,FilterObjects|Intensity_MedianIntensity_image,FilterObjects|Intensity_MedianIntensity_RescaleIntensity,FilterObjects|Intensity_MinIntensity_image,FilterObjects|Intensity_MinIntensity_RescaleIntensity,FilterObjects|Intensity_IntegratedIntensityEdge_RescaleIntensity,FilterObjects|Intensity_IntegratedIntensityEdge_image,FilterObjects|Intensity_StdIntensity_image,FilterObjects|Intensity_StdIntensity_RescaleIntensity,FilterObjects|Intensity_MeanIntensityEdge_RescaleIntensity,FilterObjects|Intensity_MeanIntensityEdge_image,FilterObjects|AreaShape_BoundingBoxMinimum_X,FilterObjects|AreaShape_BoundingBoxMinimum_Y,FilterObjects|AreaShape_BoundingBoxMaximum_Y,FilterObjects|AreaShape_BoundingBoxMaximum_X,FilterObjects|AreaShape_Center_X,FilterObjects|AreaShape_Center_Y,FilterObjects|AreaShape_MinFeretDiameter,FilterObjects|AreaShape_BoundingBoxArea,FilterObjects|AreaShape_Solidity,FilterObjects|AreaShape_MaximumRadius,FilterObjects|AreaShape_Compactness,FilterObjects|AreaShape_ConvexArea,FilterObjects|AreaShape_EulerNumber,FilterObjects|AreaShape_MaxFeretDiameter,FilterObjects|AreaShape_Extent,FilterObjects|AreaShape_Perimeter,FilterObjects|AreaShape_Eccentricity,FilterObjects|AreaShape_MeanRadius,FilterObjects|AreaShape_MinorAxisLength,FilterObjects|AreaShape_FormFactor,FilterObjects|AreaShape_Area,FilterObjects|AreaShape_MajorAxisLength,FilterObjects|AreaShape_MedianRadius,FilterObjects|AreaShape_Orientation,FilterObjects|AreaShape_EquivalentDiameter,FilterObjects|Number_Object_Number,filtered_filament|Intensity_MeanIntensity_image,filtered_filament|Intensity_MeanIntensity_RescaleIntensity,filtered_filament|Intensity_MaxIntensityEdge_image,filtered_filament|Intensity_MaxIntensityEdge_RescaleIntensity,filtered_filament|Intensity_StdIntensityEdge_RescaleIntensity,filtered_filament|Intensity_StdIntensityEdge_image,filtered_filament|Intensity_StdIntensity_RescaleIntensity,filtered_filament|Intensity_StdIntensity_image,filtered_filament|Intensity_MedianIntensity_RescaleIntensity,filtered_filament|Intensity_MedianIntensity_image,filtered_filament|Intensity_MinIntensity_RescaleIntensity,filtered_filament|Intensity_MassDisplacement_RescaleIntensity,filtered_filament|Intensity_MassDisplacement_image,filtered_filament|Intensity_MinIntensityEdge_image,filtered_filament|Intensity_MinIntensityEdge_RescaleIntensity,filtered_filament|Intensity_MADIntensity_RescaleIntensity,filtered_filament|Intensity_MADIntensity_image,filtered_filament|Intensity_IntegratedIntensityEdge_RescaleIntensity,filtered_filament|Intensity_IntegratedIntensityEdge_image,filtered_filament|Intensity_LowerQuartileIntensity_image,filtered_filament|Intensity_LowerQuartileIntensity_RescaleIntensity,filtered_filament|Intensity_MeanIntensityEdge_RescaleIntensity,filtered_filament|Intensity_MeanIntensityEdge_image,filtered_filament|Intensity_MaxIntensity_RescaleIntensity,filtered_filament|Intensity_MaxIntensity_image,filtered_filament|Intensity_UpperQuartileIntensity_RescaleIntensity,filtered_filament|Intensity_IntegratedIntensity_RescaleIntensity,filtered_filament|Intensity_IntegratedIntensity_image,filtered_filament|AreaShape_BoundingBoxMinimum_X,filtered_filament|AreaShape_BoundingBoxMinimum_Y,filtered_filament|AreaShape_EulerNumber,filtered_filament|AreaShape_BoundingBoxArea,filtered_filament|AreaShape_Perimeter,filtered_filament|AreaShape_MinorAxisLength,filtered_filament|AreaShape_Extent,filtered_filament|AreaShape_MajorAxisLength,filtered_filament|AreaShape_MeanRadius,filtered_filament|AreaShape_Center_X,filtered_filament|AreaShape_Center_Y,filtered_filament|AreaShape_EquivalentDiameter,filtered_filament|AreaShape_BoundingBoxMaximum_Y,filtered_filament|AreaShape_BoundingBoxMaximum_X,filtered_filament|AreaShape_Solidity,filtered_filament|AreaShape_MinFeretDiameter,filtered_filament|AreaShape_MaxFeretDiameter,filtered_filament|AreaShape_Orientation,filtered_filament|AreaShape_FormFactor,filtered_filament|AreaShape_Eccentricity,filtered_filament|AreaShape_Compactness,filtered_filament|AreaShape_Area,filtered_filament|AreaShape_ConvexArea,filtered_filament|AreaShape_MedianRadius,filtered_filament|AreaShape_MaximumRadius,filtered_filament|Number_Object_Number
+    Representation of Nan/Inf:NaN
+    Add a prefix to file names?:Yes
+    Filename prefix:pirta_aktin_series
+    Overwrite existing files without warning?:Yes
+    Data to export:Do not use
+    Combine these object measurements with those of the previous object?:No
+    File name:DATA.csv
+    Use the object name for the file name?:Yes
